@@ -58,6 +58,9 @@ harvey = "harvey.cli:main"
 [tool.setuptools.packages.find]
 include = ["sellbird*", "harvey*"]
 
+[tool.vercel]
+entrypoint = "sellbird.dashboard:app"
+
 # The editable defaults an installed app seeds its home folder from
 # (sellbird/home.py). They land in <prefix>/share/sellbird.
 [tool.setuptools]
