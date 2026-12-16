@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="same-origin">
+<title>NetCom</title>
+<!-- First, so the token leaves the address bar before anything else runs. -->
+<script src="/static/auth.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="/static/netcom-mark.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- One icon set: 24px grid, 1.75 stroke, currentColor. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-company" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/></symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-signals" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></symbol>
+    <symbol id="i-discover" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-companies" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7.5h.01M15 7.5h.01M9 11.5h.01M15 11.5h.01M9 15.5h.01M15 15.5h.01"/></symbol>
+    <symbol id="i-contacts" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-campaigns" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></symbol>
+    <symbol id="i-inboxes" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-outbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.5 5h13L21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6z"/></symbol>
+    <symbol id="i-conversations" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-usage" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-controls" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3Zm-1.08 16.18h1.7L7.4 4.72H5.57l11.1 14.46Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  </defs>
+</svg>
+
+<!-- Shown whenever the API refuses this tab (no token, a wrong one, or none on the server). -->
+<div id="lock-screen"
+     style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:24px">
+  <div class="card" style="max-width:500px;width:100%">
+       <div class="lock-brand">
+         <span class="logo" role="img" aria-label="NetCom Learning">
+           <span class="logo-mark" aria-hidden="true">N</span>
+           <span class="logo-name">NetCom<small>LEARNING</small></span>
+         </span>
+       </div>
+       <h2>Dashboard locked</h2>
+    <p class="lede" id="lock-reason" role="alert"></p>
+    <p class="lede">Open the link that <code>sellbird dashboard</code> printed in your terminal,
+      or run <code>sellbird dashboard --url</code> to print it again. You can also paste the
+      token from <code>data/dashboard-token</code>:</p>
+    <form onsubmit="unlockWithToken(event)" class="form-row">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label" for="lock-token">Dashboard token</label>
+        <input type="password" class="form-input" id="lock-token" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn btn-primary" type="submit">Unlock</button>
+    </form>
+  </div>
+</div>
+
+<div class="frame" id="frame">
+<div class="shell">
+
+<header class="brandrow">
+  <a class="brandbtn" href="#today" onclick="goTab('today');return false" aria-label="NetCom Learning, Today">
+    <span class="logo" role="img" aria-label="NetCom Learning">
+      <span class="logo-mark" aria-hidden="true">N</span>
+      <span class="logo-name">NetCom<small>LEARNING</small></span>
+    </span>
+  </a>
+  <button type="button" class="engine" id="header-status" onclick="goTab('controls')" title="Open the engine controls">
+    <span class="status-dot stopped" id="header-dot"></span>
+    <span id="header-status-text">Checking…</span>
+  </button>
+  <button type="button" class="agentchip not-connected" id="agent-chip" onclick="goTab('agent')" aria-label="Your agent. Open its settings"><span class="dot-live" aria-hidden="true"></span><span class="lbl">Your agent</span></button>
+  <div class="brand-tools">
+    <button type="button" class="tool-btn" onclick="loadCurrentTab()" title="Refresh this page" aria-label="Refresh this page"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  </div>
+</header>
+
+<nav class="navlist" aria-label="NetCom">
+  <button type="button" aria-label="Today" class="navitem on" data-place="today" onclick="goTab('today')" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span class="lbl" aria-hidden="true">Today</span><span class="nav-count" id="nav-today"></span></button>
+  <button type="button" class="navitem" data-place="outbound" onclick="goTab('outbound')" aria-label="Outbound"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg><span class="lbl" aria-hidden="true">Outbound</span><span class="nav-count" id="nav-outbound"></span></button>
+  <button type="button" class="navitem" data-place="inbound" onclick="goTab('inbound')" aria-label="Inbound"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13l2.5-7h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 13h4.5l1 2h5l1-2H20"/></svg><span class="lbl" aria-hidden="true">Inbound</span><span class="nav-count" id="nav-inbound"></span></button>
+  <button type="button" aria-label="People" class="navitem" data-place="people" onclick="goTab('people')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg><span class="lbl" aria-hidden="true">People</span></button>
+  <button type="button" aria-label="Calendar" class="navitem" data-place="calendar" onclick="goTab('calendar')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 3.5v4M16 3.5v4"/></svg><span class="lbl" aria-hidden="true">Calendar</span></button>
+  <button type="button" aria-label="Numbers" class="navitem" data-place="numbers" onclick="goTab('numbers')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span class="lbl" aria-hidden="true">Numbers</span></button>
+  <button type="button" aria-label="AI SDR plan" class="navitem" data-place="ai-sdr" onclick="goTab('ai-sdr')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 14 9.5 21 12l-7 2.5L12 21l-2-6.5L3 12l7-2.5zM19 2v4M17 4h4"/></svg><span class="lbl" aria-hidden="true">AI SDR</span></button>
+  <button type="button" aria-label="Set up" class="navitem" data-place="setup" onclick="goTab('setup')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM14 4h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM5 13h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM14 13h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg><span class="lbl" aria-hidden="true">Set up</span><span class="nav-count" id="nav-setup"></span></button>
+</nav>
+
+<main class="content">
+<div class="inner" id="inner">
+
+<div id="screen-nav"></div>
+
+<!-- AI SDR executive presentation -->
+<div id="ai-sdr" class="section">
+  <header class="ai-presentation-header">
+    <div class="ai-presentation-brand">
+      <img src="/static/netcom-mark.svg" alt="NetCom Learning" width="42" height="42">
+      <div>
+        <p class="ai-overline">NETCOM LEADERSHIP BRIEFING</p>
+        <h1 tabindex="-1">AI SDR Executive Briefing</h1>
+      </div>
+    </div>
+    <div class="ai-platform-credit"><span>Technology platform</span><b>Sellbird.ai</b></div>
+  </header>
+
+  <section class="ai-executive-hero" aria-labelledby="ai-executive-title">
+    <div class="ai-executive-copy">
+      <p class="ai-overline">STRATEGY · OPERATING MODEL · BUSINESS CASE</p>
+      <h2 id="ai-executive-title">Scale sales development with human ownership at every decision point.</h2>
+      <p>Apply AI to repeatable research and preparation. Keep NetCom leaders accountable for the market, the message, compliance, and customer relationships.</p>
+      <div class="ai-hero-actions">
+        <a class="btn btn-primary" href="#ai-chapter-overview" onclick="return navigateAiChapter('ai-chapter-overview')">Review the executive overview</a>
+        <a class="ai-text-link" href="#ai-chapter-capacity" onclick="return navigateAiChapter('ai-chapter-capacity')">Open capacity model <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="ai-hero-visual" aria-label="Research, prepare, and qualify, with a human accountable at each stage">
+      <div class="ai-hero-orbit ai-orbit-outer"></div>
+      <div class="ai-hero-orbit ai-orbit-inner"></div>
+      <div class="ai-hero-core">
+        <img src="/static/netcom-mark.svg" alt="" width="34" height="34">
+        <b>Human led</b>
+        <span>AI enabled</span>
+      </div>
+      <div class="ai-orbit-label ai-orbit-research"><span>01</span><b>Research</b></div>
+      <div class="ai-orbit-label ai-orbit-prepare"><span>02</span><b>Prepare</b></div>
+      <div class="ai-orbit-label ai-orbit-qualify"><span>03</span><b>Qualify</b></div>
+    </div>
+  </section>
+
+  <div class="ai-presentation-layout">
+    <nav id="ai-chapter-nav" class="ai-chapter-nav" aria-label="Executive briefing chapters">
+      <p class="ai-nav-heading">BRIEFING INDEX</p>
+      <ol>
+        <li><a href="#ai-chapter-overview" data-ai-chapter="ai-chapter-overview" aria-current="location" onclick="return navigateAiChapter('ai-chapter-overview')"><span>01</span>Executive Overview</a></li>
+        <li><a href="#ai-chapter-value" data-ai-chapter="ai-chapter-value" onclick="return navigateAiChapter('ai-chapter-value')"><span>02</span>Strategic Value</a></li>
+        <li><a href="#ai-chapter-model" data-ai-chapter="ai-chapter-model" onclick="return navigateAiChapter('ai-chapter-model')"><span>03</span>Operating Model</a></li>
+        <li><a href="#ai-chapter-workforce" data-ai-chapter="ai-chapter-workforce" onclick="return navigateAiChapter('ai-chapter-workforce')"><span>04</span>Workforce Strategy</a></li>
+        <li><a href="#ai-chapter-workflow" data-ai-chapter="ai-chapter-workflow" onclick="return navigateAiChapter('ai-chapter-workflow')"><span>05</span>AI SDR Workflow</a></li>
+        <li><a href="#ai-chapter-capacity" data-ai-chapter="ai-chapter-capacity" onclick="return navigateAiChapter('ai-chapter-capacity')"><span>06</span>Capacity Calculator</a></li>
+        <li><a href="#ai-chapter-leadership" data-ai-chapter="ai-chapter-leadership" onclick="return navigateAiChapter('ai-chapter-leadership')"><span>07</span>Leadership Requirements</a></li>
+        <li><a href="#ai-chapter-roadmap" data-ai-chapter="ai-chapter-roadmap" onclick="return navigateAiChapter('ai-chapter-roadmap')"><span>08</span>Implementation Roadmap</a></li>
+        <li><a href="#ai-chapter-kpis" data-ai-chapter="ai-chapter-kpis" onclick="return navigateAiChapter('ai-chapter-kpis')"><span>09</span>Performance Measures</a></li>
+        <li><a href="#ai-chapter-financial" data-ai-chapter="ai-chapter-financial" onclick="return navigateAiChapter('ai-chapter-financial')"><span>10</span>Financial Case</a></li>
+        <li><a href="#ai-chapter-conclusion" data-ai-chapter="ai-chapter-conclusion" onclick="return navigateAiChapter('ai-chapter-conclusion')"><span>11</span>Executive Conclusion</a></li>
+      </ol>
+    </nav>
+
+    <div id="ai-chapters" class="ai-chapters">
+      <section id="ai-chapter-overview" class="ai-chapter" aria-labelledby="ai-overview-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">01 / EXECUTIVE OVERVIEW</p>
+          <h2 id="ai-overview-title">A governed capacity strategy, not an automated sales promise.</h2>
+          <p>AI can support research, preparation, and workflow consistency. NetCom retains human accountability for audience selection, outbound approval, qualification, and closing.</p>
+        </div>
+        <div class="ai-executive-grid">
+          <article class="ai-executive-card ai-card-accent">
+            <span class="ai-card-label">STRATEGIC OPPORTUNITY</span>
+            <h3>Increase productive capacity</h3>
+            <p>Reduce repetitive preparation so sales professionals can direct more attention to qualified conversations.</p>
+          </article>
+          <article class="ai-executive-card">
+            <span class="ai-card-label">OPERATING PRINCIPLE</span>
+            <h3>Keep people accountable</h3>
+            <p>AI supports defined tasks. People approve the market, offer, claims, and customer commitments.</p>
+          </article>
+          <article class="ai-executive-card">
+            <span class="ai-card-label">LEADERSHIP DECISION</span>
+            <h3>Authorize a controlled pilot</h3>
+            <p>Assign owners, approve data and mailbox controls, then assess quality and capacity using measured results.</p>
+          </article>
+        </div>
+        <div class="ai-decision-banner"><b>Decision requested</b><span>Approve discovery and readiness assessment. Outreach begins only after Sales, Technology, and Compliance owners approve the pilot.</span></div>
+      </section>
+
+      <section id="ai-chapter-value" class="ai-chapter" aria-labelledby="ai-value-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">02 / STRATEGIC VALUE</p>
+          <h2 id="ai-value-title">Focus human effort where commercial judgment matters.</h2>
+          <p>The opportunity is a better allocation of work, not a guarantee of higher revenue or a substitute for market fit.</p>
+        </div>
+        <div class="ai-benefit-grid">
+          <article class="ai-benefit-card ai-reveal"><span class="ai-card-number">01</span><h3>Account discovery</h3><p>Apply an approved customer profile to identify candidate organizations from configured sources.</p><small>Leadership value: broader, more consistent research coverage.</small></article>
+          <article class="ai-benefit-card ai-reveal"><span class="ai-card-number">02</span><h3>Relevant preparation</h3><p>Organize public company context and use approved positioning to prepare a first draft for review.</p><small>Leadership value: more consistent preparation quality.</small></article>
+          <article class="ai-benefit-card ai-reveal"><span class="ai-card-number">03</span><h3>Controlled execution</h3><p>Keep review, quiet hours, send limits, and suppression decisions visible to the operating team.</p><small>Leadership value: measurable governance and accountability.</small></article>
+          <article class="ai-benefit-card ai-reveal"><span class="ai-card-number">04</span><h3>Faster response triage</h3><p>Organize replies and proposed next actions so a sales owner can prioritize the conversation.</p><small>Leadership value: clearer handoff and follow through.</small></article>
+        </div>
+        <div class="ai-deployment-panel">
+          <div class="ai-deployment-heading"><span class="ai-card-label">DEPLOYMENT AND DATA BOUNDARY</span><h3>Local workflow. Approved connected services.</h3></div>
+          <div class="ai-deployment-grid">
+            <article><span>LOCAL WORKFLOW</span><h4>Run on a managed workstation</h4><p>The dashboard, workflow, and local SQLite activity record can run on a NetCom managed device. Keep it available and connected while scheduled work is active.</p></article>
+            <article><span>CONNECTED PROVIDERS</span><h4>Use approved model and mail services</h4><p>Prompts and email traffic reach configured providers. Local deployment does not mean the model runs offline or that data never leaves the device.</p></article>
+            <article><span>TECHNOLOGY REVIEW</span><h4>Approve the operating boundary</h4><p>A hosted model does not require a dedicated GPU. Technology reviews provider terms, access, retention, updates, backups, and monitoring.</p></article>
+          </div>
+        </div>
+        <p class="ai-chapter-note">Actual results depend on NetCom data, provider configuration, offer relevance, mailbox readiness, and human review. No live performance data is assumed in this briefing.</p>
+      </section>
+
+      <section id="ai-chapter-model" class="ai-chapter" aria-labelledby="ai-model-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">03 / OPERATING MODEL</p>
+          <h2 id="ai-model-title">Traditional execution compared with AI supported execution.</h2>
+          <p>AI changes task allocation. It does not remove the need for clear ownership, quality control, or human sales judgment.</p>
+        </div>
+        <div class="ai-comparison-wrap">
+          <table class="ai-comparison">
+            <thead><tr><th scope="col">Work area</th><th scope="col">Traditional operating pattern</th><th scope="col">AI supported opportunity</th><th scope="col">Human accountability</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Account research</th><td>Representative researches each account manually.</td><td>Configured tools collect and organize public company context.</td><td>Confirm fit and verify material facts.</td></tr>
+              <tr><th scope="row">Outreach preparation</th><td>Representative researches and writes each first draft.</td><td>AI prepares a draft from approved positioning and sourced context.</td><td>Review the claim, relevance, tone, and recipient.</td></tr>
+              <tr><th scope="row">Follow up</th><td>Representative tracks timing and next steps.</td><td>Configured workflow can organize sequence status and reply signals.</td><td>Approve communication and stop when required.</td></tr>
+              <tr><th scope="row">Qualification</th><td>Representative reads and classifies each reply.</td><td>AI can propose an intent classification and next action.</td><td>Validate intent and own the conversation.</td></tr>
+              <tr><th scope="row">Meeting and close</th><td>Representative manages availability, meeting, and commercial discussion.</td><td>AI can prepare a handoff summary. No calendar integration is assumed.</td><td>Book, qualify, advise, and close.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ai-callout"><b>Operating boundary</b><span>Configured services determine which tasks are available. This presentation does not imply that any unconfigured provider or calendar integration is active.</span></div>
+      </section>
+
+      <section id="ai-chapter-workforce" class="ai-chapter" aria-labelledby="ai-workforce-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">04 / WORKFORCE TRANSFORMATION</p>
+          <h2 id="ai-workforce-title">Evolve the sales development organisation in measured stages.</h2>
+          <p>This is a workforce transformation strategy, not an immediate employee replacement plan. Any future role decision follows evidence, consultation, and leadership review.</p>
+        </div>
+        <div class="ai-transformation">
+          <article class="ai-transformation-card ai-reveal">
+            <div class="ai-stage-top"><span>STAGE 01</span><span class="ai-stage-status">AUGMENT</span></div>
+            <h3>AI assisted SDR productivity</h3>
+            <div class="ai-role-columns">
+              <div><b>AI handles</b><p>Research support, fact organization, draft preparation, and reply summaries.</p></div>
+              <div><b>People handle</b><p>Target decisions, review, qualification, customer context, and every send approval.</p></div>
+            </div>
+            <p class="ai-stage-measure"><b>Measure</b> Preparation time, research accuracy, draft acceptance, and qualified replies.</p>
+          </article>
+          <article class="ai-transformation-card ai-reveal">
+            <div class="ai-stage-top"><span>STAGE 02</span><span class="ai-stage-status">SUPERVISE</span></div>
+            <h3>AI led repetitive prospecting</h3>
+            <div class="ai-role-columns">
+              <div><b>AI handles</b><p>Approved discovery, structured enrichment, sequence administration, and initial reply triage.</p></div>
+              <div><b>People handle</b><p>Exceptions, quality sampling, compliance, account prioritization, and positive responses.</p></div>
+            </div>
+            <p class="ai-stage-measure"><b>Measure</b> Qualified output per reviewer, accuracy, opt outs, and delivery health.</p>
+          </article>
+          <article class="ai-transformation-card ai-reveal">
+            <div class="ai-stage-top"><span>STAGE 03</span><span class="ai-stage-status">REDESIGN</span></div>
+            <h3>Sales development focused on value</h3>
+            <div class="ai-role-columns">
+              <div><b>AI handles</b><p>Only repeatable tasks validated for quality, policy, and operational reliability.</p></div>
+              <div><b>People handle</b><p>Qualified opportunities, enterprise relationships, discovery, negotiation, and closing.</p></div>
+            </div>
+            <p class="ai-stage-measure"><b>Measure</b> Qualified pipeline, conversion, customer experience, and capacity demand.</p>
+          </article>
+        </div>
+        <div class="ai-callout"><b>Workforce decision gate</b><span>Leadership evaluates future staffing only after a measured pilot establishes sustainable capacity, demand, quality, and the ongoing human oversight requirement.</span></div>
+      </section>
+
+      <section id="ai-chapter-workflow" class="ai-chapter" aria-labelledby="ai-workflow-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">05 / COMPLETE AI SDR WORKFLOW</p>
+          <h2 id="ai-workflow-title">A transparent path from market definition to sales handover.</h2>
+          <p>Select any stage to review the task, information used, expected output, and human control point.</p>
+        </div>
+        <div class="ai-workflow-panel">
+          <div class="ai-workflow-steps" role="tablist" aria-label="AI SDR workflow stages">
+            <button type="button" role="tab" id="ai-stage-tab-icp" aria-controls="ai-stage-panel-icp" aria-selected="true" onclick="selectAiWorkflowStage('icp')"><span>01</span><b>ICP definition</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-discovery" aria-controls="ai-stage-panel-discovery" aria-selected="false" onclick="selectAiWorkflowStage('discovery')"><span>02</span><b>Lead discovery</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-enrichment" aria-controls="ai-stage-panel-enrichment" aria-selected="false" onclick="selectAiWorkflowStage('enrichment')"><span>03</span><b>Lead enrichment</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-scoring" aria-controls="ai-stage-panel-scoring" aria-selected="false" onclick="selectAiWorkflowStage('scoring')"><span>04</span><b>Lead scoring</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-outreach" aria-controls="ai-stage-panel-outreach" aria-selected="false" onclick="selectAiWorkflowStage('outreach')"><span>05</span><b>Personalized outreach</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-followup" aria-controls="ai-stage-panel-followup" aria-selected="false" onclick="selectAiWorkflowStage('followup')"><span>06</span><b>Follow up</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-qualification" aria-controls="ai-stage-panel-qualification" aria-selected="false" onclick="selectAiWorkflowStage('qualification')"><span>07</span><b>Qualification</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-meeting" aria-controls="ai-stage-panel-meeting" aria-selected="false" onclick="selectAiWorkflowStage('meeting')"><span>08</span><b>Meeting request</b></button>
+            <button type="button" role="tab" id="ai-stage-tab-handover" aria-controls="ai-stage-panel-handover" aria-selected="false" onclick="selectAiWorkflowStage('handover')"><span>09</span><b>Sales handover</b></button>
+          </div>
+          <div class="ai-workflow-details" aria-live="polite">
+            <article id="ai-stage-panel-icp" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-icp">
+              <div class="ai-stage-detail-heading"><span>STAGE 01</span><h3>ICP definition</h3><p>Sales leadership defines the market before prospecting begins.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Apply approved filters and organize the target criteria.</p></div><div><b>Information used</b><p>Industry, geography, company profile, roles, exclusions, and offer.</p></div><div><b>Expected output</b><p>A reviewable target profile and prospecting rules.</p></div><div><b>Human control</b><p>Sales leadership approves the audience and exclusions.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-discovery" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-discovery" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 02</span><h3>Lead discovery</h3><p>Candidate organizations are identified through configured sources.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Search approved sources and assemble candidate accounts.</p></div><div><b>Information used</b><p>Approved search terms, target profile, geography, and public company data.</p></div><div><b>Expected output</b><p>A candidate account list with source context.</p></div><div><b>Human control</b><p>Sales operations confirms source suitability and target fit.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-enrichment" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-enrichment" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 03</span><h3>Lead enrichment</h3><p>Available public context is organized for review.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Collect and summarize approved public company context.</p></div><div><b>Information used</b><p>Public company pages and configured data providers.</p></div><div><b>Expected output</b><p>A sourced profile with missing information visible.</p></div><div><b>Human control</b><p>Review evidence, contact suitability, and provider permissions.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-scoring" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-scoring" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 04</span><h3>Lead scoring</h3><p>Priority is based on explicit fit criteria, not an unexplained ranking.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Apply approved criteria and explain the resulting fit.</p></div><div><b>Information used</b><p>Target profile, confirmed signals, and sourced observations.</p></div><div><b>Expected output</b><p>A prioritized list with reasons and evidence.</p></div><div><b>Human control</b><p>Sales leadership confirms qualification rules and exceptions.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-outreach" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-outreach" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 05</span><h3>Personalized outreach</h3><p>Drafts use approved positioning and verified context.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Prepare an individual message for human review.</p></div><div><b>Information used</b><p>Approved offer, role, company evidence, and contact status.</p></div><div><b>Expected output</b><p>A draft message and proposed sequence.</p></div><div><b>Human control</b><p>Review recipient, claims, tone, and final approval.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-followup" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-followup" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 06</span><h3>Follow up</h3><p>Follow up activity respects campaign limits and stop conditions.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Track sequence status and prepare approved next steps.</p></div><div><b>Information used</b><p>Prior sends, response status, quiet hours, and suppression records.</p></div><div><b>Expected output</b><p>A clear next action or a stopped sequence.</p></div><div><b>Human control</b><p>Maintain approval requirements and review exceptions.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-qualification" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-qualification" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 07</span><h3>Qualification</h3><p>Reply intent can be organized for a sales owner to validate.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Suggest a reply category and a possible next action.</p></div><div><b>Information used</b><p>Inbound reply, conversation context, and approved qualification criteria.</p></div><div><b>Expected output</b><p>A reviewable response draft and qualification summary.</p></div><div><b>Human control</b><p>Confirm intent, make commitments, and own the reply.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-meeting" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-meeting" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 08</span><h3>Meeting request</h3><p>Meeting intent is surfaced without assuming a calendar connection.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Identify meeting intent and prepare a handoff prompt.</p></div><div><b>Information used</b><p>Reply context and availability supplied by the sales owner.</p></div><div><b>Expected output</b><p>A meeting request for a human to coordinate.</p></div><div><b>Human control</b><p>Confirm availability and book through the approved calendar process.</p></div></div>
+            </article>
+            <article id="ai-stage-panel-handover" class="ai-workflow-detail" role="tabpanel" aria-labelledby="ai-stage-tab-handover" hidden>
+              <div class="ai-stage-detail-heading"><span>STAGE 09</span><h3>Human sales handover</h3><p>The seller receives context and remains accountable for the relationship.</p></div>
+              <div class="ai-stage-detail-grid"><div><b>AI role</b><p>Prepare a concise account and conversation summary.</p></div><div><b>Information used</b><p>Approved company evidence, message history, and qualification notes.</p></div><div><b>Expected output</b><p>A sourced handover brief and recommended next step.</p></div><div><b>Human control</b><p>Own discovery, advice, commercial terms, and the close.</p></div></div>
+            </article>
+          </div>
+        </div>
+        <p class="ai-chapter-note">All provider dependent activities require configuration and approval. No unconfigured integration is represented as operational.</p>
+      </section>
+
+      <section id="ai-chapter-capacity" class="ai-chapter" aria-labelledby="ai-capacity-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">06 / AI SDR LEAD GENERATION CALCULATOR</p>
+          <h2 id="ai-capacity-title">Model the funnel using your operating assumptions.</h2>
+          <p>Every field is editable. Example values are planning inputs only and are not NetCom history, platform performance, or industry benchmarks.</p>
+        </div>
+        <div class="ai-model-layout">
+          <div class="ai-input-card">
+            <div class="ai-panel-heading"><div><span class="ai-card-label">CAPACITY INPUTS</span><h3>Define the scenario</h3></div><span class="ai-editable-tag">Editable</span></div>
+            <fieldset class="ai-input-group">
+              <legend>Operating volume</legend>
+              <label class="ai-field" for="ai-cap-agents"><span>Number of AI SDR agents</span><small>Scenario input only. Actual concurrency depends on deployment.</small><span class="ai-field-control"><input id="ai-cap-agents" type="number" min="0" max="100" step="1" value="1" inputmode="numeric" oninput="updateAiCapacityCalculator()"><span>agents</span></span></label>
+              <label class="ai-field" for="ai-cap-days"><span>Working days per month</span><small>Use the planned operating calendar.</small><span class="ai-field-control"><input id="ai-cap-days" type="number" min="0" max="31" step="1" value="20" inputmode="numeric" oninput="updateAiCapacityCalculator()"><span>days</span></span></label>
+              <label class="ai-field" for="ai-cap-research"><span>Prospects researched per agent per day</span><small>Set a target that can be validated in the pilot.</small><span class="ai-field-control"><input id="ai-cap-research" type="number" min="0" max="5000" step="1" value="25" inputmode="numeric" oninput="updateAiCapacityCalculator()"><span>prospects</span></span></label>
+              <label class="ai-field" for="ai-cap-manual"><span>Manual SDR research capacity</span><small>Your baseline for one human SDR per working day.</small><span class="ai-field-control"><input id="ai-cap-manual" type="number" min="0" max="5000" step="1" value="20" inputmode="numeric" oninput="updateAiCapacityCalculator()"><span>prospects per day</span></span></label>
+              <label class="ai-field" for="ai-cap-outreach"><span>Unique prospects entered into outreach per agent per day</span><small>Follow up messages do not count as new prospects.</small><span class="ai-field-control"><input id="ai-cap-outreach" type="number" min="0" max="5000" step="1" value="20" inputmode="numeric" oninput="updateAiCapacityCalculator()"><span>prospects</span></span></label>
+            </fieldset>
+            <fieldset class="ai-input-group">
+              <legend>Funnel assumptions</legend>
+              <label class="ai-field" for="ai-cap-enrichment"><span>Lead enrichment success rate</span><small>Share of discovered prospects with sufficient verified context.</small><span class="ai-field-control"><input id="ai-cap-enrichment" type="number" min="0" max="100" step="0.1" value="70" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>%</span></span></label>
+              <label class="ai-field" for="ai-cap-icp"><span>ICP qualification rate</span><small>Share of enriched prospects that meet your target profile.</small><span class="ai-field-control"><input id="ai-cap-icp" type="number" min="0" max="100" step="0.1" value="40" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>%</span></span></label>
+              <label class="ai-field" for="ai-cap-response"><span>Outreach response rate</span><small>Share of unique prospects that respond.</small><span class="ai-field-control"><input id="ai-cap-response" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>%</span></span></label>
+              <label class="ai-field" for="ai-cap-positive"><span>Positive response percentage</span><small>Share of replies showing interest or a next step.</small><span class="ai-field-control"><input id="ai-cap-positive" type="number" min="0" max="100" step="0.1" value="30" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>% of replies</span></span></label>
+              <label class="ai-field" for="ai-cap-qualification"><span>Qualification rate</span><small>Share of positive responses meeting sales criteria.</small><span class="ai-field-control"><input id="ai-cap-qualification" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>%</span></span></label>
+              <label class="ai-field" for="ai-cap-meeting"><span>Meeting conversion rate</span><small>Share of qualified opportunities that reach a meeting.</small><span class="ai-field-control"><input id="ai-cap-meeting" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>%</span></span></label>
+            </fieldset>
+            <fieldset class="ai-input-group">
+              <legend>Scenario sensitivity</legend>
+              <label class="ai-field" for="ai-cap-conservative"><span>Conservative conversion factor</span><small>Applied to each funnel conversion assumption.</small><span class="ai-field-control"><input id="ai-cap-conservative" type="number" min="0" max="300" step="1" value="75" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>% of base</span></span></label>
+              <label class="ai-field" for="ai-cap-optimistic"><span>Optimistic conversion factor</span><small>Applied to each funnel conversion assumption.</small><span class="ai-field-control"><input id="ai-cap-optimistic" type="number" min="0" max="300" step="1" value="125" inputmode="decimal" oninput="updateAiCapacityCalculator()"><span>% of base</span></span></label>
+            </fieldset>
+          </div>
+
+          <div class="ai-model-results">
+            <div class="ai-panel-heading"><div><span class="ai-card-label">EXPECTED SCENARIO</span><h3>Monthly operating view</h3></div><span class="ai-scenario-note">Illustrative inputs</span></div>
+            <div id="ai-capacity-error" class="ai-validation-message" role="alert" hidden>Enter valid values within the ranges shown to calculate the scenario.</div>
+            <div class="ai-capacity-metrics">
+              <article class="ai-capacity-metric"><span>Monthly prospects discovered</span><b id="ai-cap-discovered" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>Enriched leads</span><b id="ai-cap-enriched" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>ICP qualified leads</span><b id="ai-cap-qualified" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>Unique prospects in outreach</span><b id="ai-cap-outreach-result" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>Expected responses</span><b id="ai-cap-responses" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>Positive responses</span><b id="ai-cap-positive-result" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>Qualified opportunities</span><b id="ai-cap-opportunities" data-value="0">0</b></article>
+              <article class="ai-capacity-metric ai-metric-highlight"><span>Meetings booked monthly</span><b id="ai-cap-meetings-month" data-value="0">0</b></article>
+              <article class="ai-capacity-metric ai-metric-highlight"><span>Meetings booked annually</span><b id="ai-cap-meetings-year" data-value="0">0</b></article>
+              <article class="ai-capacity-metric"><span>Manual SDR capacity equivalent</span><b id="ai-cap-manual-equivalent" data-value="0">0</b><small>Based on your manual research benchmark</small></article>
+            </div>
+
+            <div class="ai-annual-projections">
+              <div class="ai-chart-heading"><div><span class="ai-card-label">ANNUAL PROJECTION</span><h4>Annualized funnel volume</h4></div><span>Monthly estimate multiplied by 12</span></div>
+              <p>Annualized planning view only. It does not account for ramp time, seasonality, or changes in conversion.</p>
+              <div class="ai-annual-grid">
+                <article><span>Prospects discovered</span><b id="ai-cap-annual-discovered" data-value="0">0</b></article>
+                <article><span>Enriched leads</span><b id="ai-cap-annual-enriched" data-value="0">0</b></article>
+                <article><span>ICP qualified leads</span><b id="ai-cap-annual-qualified" data-value="0">0</b></article>
+                <article><span>Unique prospects in outreach</span><b id="ai-cap-annual-outreach" data-value="0">0</b></article>
+                <article><span>Expected responses</span><b id="ai-cap-annual-responses" data-value="0">0</b></article>
+                <article><span>Positive responses</span><b id="ai-cap-annual-positive" data-value="0">0</b></article>
+                <article><span>Qualified opportunities</span><b id="ai-cap-annual-opportunities" data-value="0">0</b></article>
+              </div>
+            </div>
+
+            <div class="ai-chart-card">
+              <div class="ai-chart-heading"><div><span class="ai-card-label">EXPECTED CASE</span><h4>Prospect to meeting funnel</h4></div><span>Monthly volume</span></div>
+              <div id="ai-capacity-funnel" class="ai-funnel" role="img" aria-label="Expected monthly lead generation funnel"></div>
+            </div>
+
+            <div class="ai-chart-card">
+              <div class="ai-chart-heading"><div><span class="ai-card-label">SENSITIVITY ANALYSIS</span><h4>Monthly meeting scenarios</h4></div><span>Illustrative, not benchmarked</span></div>
+              <div id="ai-scenario-chart" class="ai-scenario-chart" role="img" aria-label="Conservative, expected, and optimistic meeting scenarios"></div>
+              <div class="ai-scenario-table-wrap">
+                <table class="ai-scenario-table">
+                  <thead><tr><th scope="col">Scenario</th><th scope="col">Qualified leads / month</th><th scope="col">Meetings / month</th><th scope="col">Meetings / year</th><th scope="col">Manual capacity</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Conservative</th><td id="ai-scenario-con-qualified">0</td><td id="ai-scenario-con-month">0</td><td id="ai-scenario-con-year">0</td><td id="ai-scenario-con-manual">0</td></tr>
+                    <tr><th scope="row">Expected</th><td id="ai-scenario-exp-qualified">0</td><td id="ai-scenario-exp-month">0</td><td id="ai-scenario-exp-year">0</td><td id="ai-scenario-exp-manual">0</td></tr>
+                    <tr><th scope="row">Optimistic</th><td id="ai-scenario-opt-qualified">0</td><td id="ai-scenario-opt-month">0</td><td id="ai-scenario-opt-year">0</td><td id="ai-scenario-opt-manual">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="ai-model-footnote">Formula: unique outreach volume is capped at qualified leads and daily outreach capacity. Follow up messages do not create additional prospects. Scenario factors change conversion assumptions only. These estimates are not actual Sellbird.ai performance.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai-chapter-leadership" class="ai-chapter" aria-labelledby="ai-leadership-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">07 / LEADERSHIP REQUIREMENTS</p>
+          <h2 id="ai-leadership-title">Assign executive ownership before launch.</h2>
+          <p>Each function has a decision to make, a deliverable to own, and a result to validate.</p>
+        </div>
+        <div class="ai-leadership-grid">
+          <article class="ai-leadership-card ai-reveal"><span class="ai-card-label">CEO AND EXECUTIVE LEADERSHIP</span><h3>Set direction and guardrails</h3><p><b>Activities</b> Approve the pilot objective, risk tolerance, audience, and decision rights.</p><p><b>Deliverable</b> A signed pilot charter with scope, owners, and stop conditions.</p><p><b>Success criteria</b> Clear accountability and an evidence based scale decision.</p></article>
+          <article class="ai-leadership-card ai-reveal"><span class="ai-card-label">SALES LEADERSHIP</span><h3>Own the commercial motion</h3><p><b>Activities</b> Define the ICP, offer, message standards, qualification, and handover.</p><p><b>Deliverable</b> Approved playbook, reviewer roster, and meeting criteria.</p><p><b>Success criteria</b> Relevant conversations and accepted opportunities.</p></article>
+          <article class="ai-leadership-card ai-reveal"><span class="ai-card-label">SALES OPERATIONS</span><h3>Govern the process and measures</h3><p><b>Activities</b> Validate data sources, deduplication, cadence, suppression, and reporting.</p><p><b>Deliverable</b> Workflow map, baseline definitions, and audit process.</p><p><b>Success criteria</b> Reliable records and explainable funnel movement.</p></article>
+          <article class="ai-leadership-card ai-reveal"><span class="ai-card-label">TECHNOLOGY LEADERSHIP</span><h3>Approve data and service controls</h3><p><b>Activities</b> Review provider terms, access, retention, local runtime, backup, and mailbox security.</p><p><b>Deliverable</b> Security approval and an operational owner.</p><p><b>Success criteria</b> Approved configuration, monitoring, and recovery plan.</p></article>
+          <article class="ai-leadership-card ai-reveal"><span class="ai-card-label">HR AND PEOPLE OPERATIONS</span><h3>Enable responsible role evolution</h3><p><b>Activities</b> Consult teams, identify skill changes, training needs, and workforce implications.</p><p><b>Deliverable</b> Role evolution and change management plan.</p><p><b>Success criteria</b> Prepared teams and transparent decisions based on measured work.</p></article>
+        </div>
+      </section>
+
+      <section id="ai-chapter-roadmap" class="ai-chapter" aria-labelledby="ai-roadmap-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">08 / IMPLEMENTATION ROADMAP</p>
+          <h2 id="ai-roadmap-title">Progress through five evidence gates.</h2>
+          <p>Timeline depends on approvals, provider setup, mailbox readiness, and pilot quality. No phase bypasses a control gate.</p>
+        </div>
+        <div class="ai-roadmap">
+          <article class="ai-roadmap-card ai-reveal"><span>PHASE 01</span><h3>Assessment</h3><p><b>Activities</b> Define use case, baseline, audience, data policy, and risk review.</p><p><b>Owner</b> Executive sponsor with Sales Operations and Technology.</p><p><b>Exit gate</b> Written scope, owners, and approved data sources.</p></article>
+          <article class="ai-roadmap-card ai-reveal"><span>PHASE 02</span><h3>Pilot</h3><p><b>Activities</b> Configure approved providers, train reviewers, and sample research and drafts.</p><p><b>Owner</b> Sales leader and pilot operator.</p><p><b>Exit gate</b> Mailbox readiness and human approval confirmed.</p></article>
+          <article class="ai-roadmap-card ai-reveal"><span>PHASE 03</span><h3>Performance validation</h3><p><b>Activities</b> Compare actual output with baseline and audit quality, delivery, and opt outs.</p><p><b>Owner</b> Sales Operations and Compliance.</p><p><b>Exit gate</b> Agreed thresholds met with evidence.</p></article>
+          <article class="ai-roadmap-card ai-reveal"><span>PHASE 04</span><h3>Controlled expansion</h3><p><b>Activities</b> Expand only to approved cohorts and maintain sampling.</p><p><b>Owner</b> Executive sponsor and Sales leadership.</p><p><b>Exit gate</b> Capacity, quality, and controls remain within tolerance.</p></article>
+          <article class="ai-roadmap-card ai-reveal"><span>PHASE 05</span><h3>Operational optimisation</h3><p><b>Activities</b> Improve targeting, review effort, and reporting from measured results.</p><p><b>Owner</b> Sales Operations with Technology and HR.</p><p><b>Exit gate</b> Governance and workforce plan reviewed regularly.</p></article>
+        </div>
+        <div class="ai-risk-panel">
+          <h3>Executive risk register</h3>
+          <div class="ai-risk-grid">
+            <p><b>Weak targeting</b><span>Mitigation: approve ICP rules and review sample accounts.</span></p>
+            <p><b>Incorrect claims</b><span>Mitigation: require source evidence and human draft approval.</span></p>
+            <p><b>Mailbox reputation</b><span>Mitigation: authenticate domains, warm mailboxes, and monitor delivery.</span></p>
+            <p><b>Data exposure</b><span>Mitigation: approve providers, minimize data, and restrict access.</span></p>
+            <p><b>Premature workforce decisions</b><span>Mitigation: defer role changes until validated pilot evidence and consultation.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai-chapter-kpis" class="ai-chapter" aria-labelledby="ai-kpi-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">09 / PERFORMANCE AND KPI DASHBOARD</p>
+          <h2 id="ai-kpi-title">Measure quality, control, and commercial progression.</h2>
+          <p>This is a leadership scorecard template. It is not connected to live campaign or account data.</p>
+        </div>
+        <div class="ai-kpi-dashboard">
+          <div class="ai-kpi-dashboard-head"><div><span class="ai-card-label">PILOT SCORECARD</span><h3>Baseline required before launch</h3></div><span class="ai-data-status"><i aria-hidden="true"></i>No live data connected</span></div>
+          <div class="ai-kpi-grid">
+            <article><span class="ai-kpi-state">BASELINE PENDING</span><h4>Research accuracy</h4><p>Share of reviewed account facts confirmed by source.</p><small>Owner: Sales Operations</small></article>
+            <article><span class="ai-kpi-state">BASELINE PENDING</span><h4>Positive response rate</h4><p>Positive responses divided by unique prospects contacted.</p><small>Owner: Sales leadership</small></article>
+            <article><span class="ai-kpi-state">BASELINE PENDING</span><h4>Qualified meeting rate</h4><p>Qualified meetings divided by unique prospects contacted.</p><small>Owner: Sales leadership</small></article>
+            <article><span class="ai-kpi-state">BASELINE PENDING</span><h4>Deliverability health</h4><p>Delivery, bounce, and complaint trends by approved mailbox.</p><small>Owner: Sales Operations</small></article>
+            <article><span class="ai-kpi-state">BASELINE PENDING</span><h4>Unsubscribe rate</h4><p>Unsubscribes and suppression actions by cohort.</p><small>Owner: Compliance</small></article>
+            <article><span class="ai-kpi-state">BASELINE PENDING</span><h4>Preparation time</h4><p>Observed human minutes per reviewed qualified prospect.</p><small>Owner: Sales leadership</small></article>
+          </div>
+          <div class="ai-kpi-footer"><b>Review cadence</b><span>Weekly during the pilot. Pause if quality, delivery, or compliance thresholds are breached.</span></div>
+        </div>
+      </section>
+
+      <section id="ai-chapter-financial" class="ai-chapter" aria-labelledby="ai-financial-title">
+        <div class="ai-chapter-heading">
+          <p class="ai-chapter-index">10 / FINANCIAL BUSINESS CASE</p>
+          <h2 id="ai-financial-title">Compare costs using NetCom approved inputs.</h2>
+          <p>No salary, vendor fee, conversion rate, or NetCom financial value is prefilled. Enter approved figures and test the assumptions before using this comparison.</p>
+        </div>
+        <div class="ai-finance-layout">
+          <div class="ai-input-card ai-finance-input-card">
+            <div class="ai-panel-heading"><div><span class="ai-card-label">FINANCIAL INPUTS</span><h3>Use approved monthly figures</h3></div><span class="ai-editable-tag">Editable</span></div>
+            <label class="ai-field" for="ai-fin-current-headcount"><span>Current SDR headcount</span><small>Current team size in full time equivalent roles.</small><span class="ai-field-control"><input id="ai-fin-current-headcount" type="number" min="0" step="0.1" value="0" inputmode="decimal" oninput="updateAiFinanceCalculator()"><span>people</span></span></label>
+            <label class="ai-field" for="ai-fin-retained-headcount"><span>Human roles retained for oversight and closing</span><small>Include sales capacity required in the future model.</small><span class="ai-field-control"><input id="ai-fin-retained-headcount" type="number" min="0" step="0.1" value="0" inputmode="decimal" oninput="updateAiFinanceCalculator()"><span>people</span></span></label>
+            <label class="ai-field" for="ai-fin-sdr-cost"><span>Average SDR monthly employment cost</span><small>Enter NetCom approved fully loaded cost per person.</small><span class="ai-field-control"><span class="ai-currency">$</span><input id="ai-fin-sdr-cost" type="number" min="0" step="any" value="0" inputmode="decimal" oninput="updateAiFinanceCalculator()"><span>USD / month</span></span></label>
+            <label class="ai-field" for="ai-fin-ai-cost"><span>AI SDR monthly operating cost</span><small>Enter approved model, mailbox, verification, and service costs.</small><span class="ai-field-control"><span class="ai-currency">$</span><input id="ai-fin-ai-cost" type="number" min="0" step="any" value="0" inputmode="decimal" oninput="updateAiFinanceCalculator()"><span>USD / month</span></span></label>
+            <label class="ai-field" for="ai-fin-days"><span>Working days per month</span><small>Used to calculate daily qualified lead productivity.</small><span class="ai-field-control"><input id="ai-fin-days" type="number" min="1" max="31" step="1" value="20" inputmode="numeric" oninput="updateAiFinanceCalculator()"><span>days</span></span></label>
+            <label class="ai-field" for="ai-fin-current-leads"><span>Current qualified lead volume</span><small>Measured monthly baseline.</small><span class="ai-field-control"><input id="ai-fin-current-leads" type="number" min="0" step="1" value="0" inputmode="numeric" oninput="updateAiFinanceCalculator()"><span>leads / month</span></span></label>
+            <label class="ai-field" for="ai-fin-ai-leads"><span>AI scenario qualified lead volume</span><small>Enter a validated projection or use the capacity model.</small><span class="ai-field-control"><input id="ai-fin-ai-leads" type="number" min="0" step="1" value="0" inputmode="numeric" oninput="updateAiFinanceCalculator()"><span>leads / month</span></span></label>
+            <button type="button" class="btn btn-secondary ai-use-forecast" onclick="useAiCapacityForecast()">Use expected capacity projection</button>
+            <label class="ai-field" for="ai-fin-current-meeting-rate"><span>Current meeting conversion assumption</span><small>Current qualified lead to meeting rate.</small><span class="ai-field-control"><input id="ai-fin-current-meeting-rate" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal" oninput="updateAiFinanceCalculator()"><span>%</span></span></label>
+            <label class="ai-field" for="ai-fin-ai-meeting-rate"><span>AI scenario meeting conversion assumption</span><small>AI scenario qualified lead to meeting rate.</small><span class="ai-field-control"><input id="ai-fin-ai-meeting-rate" type="number" min="0" max="100" step="0.1" value="0" inputmode="decimal" oninput="updateAiFinanceCalculator()"><span>%</span></span></label>
+          </div>
+
+          <div class="ai-finance-results">
+            <div class="ai-panel-heading"><div><span class="ai-card-label">FINANCIAL SCENARIO</span><h3>Monthly and annual comparison</h3></div><span class="ai-scenario-note">User supplied inputs</span></div>
+            <div id="ai-finance-error" class="ai-validation-message" role="alert" hidden>Enter valid values within the ranges shown to calculate this comparison.</div>
+            <div class="ai-finance-kpis">
+              <article><span>Current manual operating cost</span><b id="ai-fin-current-month">$0</b><small id="ai-fin-current-year">$0 annually</small></article>
+              <article><span>Projected AI model operating cost</span><b id="ai-fin-ai-month">$0</b><small id="ai-fin-ai-year">$0 annually</small></article>
+              <article class="ai-finance-highlight"><span>Potential operating savings</span><b id="ai-fin-savings">$0</b><small id="ai-fin-savings-year">$0 annual scenario</small></article>
+              <article><span>Current cost per qualified lead</span><b id="ai-fin-current-cpl">Not available</b><small id="ai-fin-current-cpl-year">Enter qualified lead volume</small></article>
+              <article><span>AI scenario cost per qualified lead</span><b id="ai-fin-ai-cpl">Not available</b><small id="ai-fin-ai-cpl-year">Enter qualified lead volume</small></article>
+              <article><span>Current cost per meeting</span><b id="ai-fin-current-cpm">Not available</b><small id="ai-fin-current-meetings">Meeting projection pending</small></article>
+              <article><span>AI scenario cost per meeting</span><b id="ai-fin-ai-cpm">Not available</b><small id="ai-fin-ai-meetings">Meeting projection pending</small></article>
+              <article><span>Qualified leads per working day</span><b id="ai-fin-productivity">Not available</b><small id="ai-fin-productivity-change">Enter headcount and lead volume</small></article>
+            </div>
+            <div class="ai-chart-card ai-finance-chart-card">
+              <div class="ai-chart-heading"><div><span class="ai-card-label">ANNUAL COST VIEW</span><h4>Current and projected operating cost</h4></div><span>Annual projection</span></div>
+              <div id="ai-finance-chart" class="ai-finance-chart" role="img" aria-label="Annual current and projected operating costs"></div>
+            </div>
+            <p class="ai-finance-disclaimer">Potential savings are a scenario, not a commitment or forecast. The projected model includes retained human roles and AI operating cost. Transition costs, taxes, benefits changes, and revenue effects are excluded. This calculator does not recommend headcount changes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ai-chapter-conclusion" class="ai-chapter ai-conclusion" aria-labelledby="ai-conclusion-title">
+        <p class="ai-chapter-index">11 / EXECUTIVE CONCLUSION</p>
+        <div class="ai-conclusion-grid">
+          <div>
+            <p class="ai-overline">NETCOM LEADERSHIP DECISION</p>
+            <h2 id="ai-conclusion-title">Authorize a measured pilot. Scale only on evidence.</h2>
+            <p>Use AI to improve research capacity and workflow consistency while NetCom retains human ownership of qualification, relationships, compliance, and commercial decisions.</p>
+          </div>
+          <div class="ai-conclusion-actions">
+            <article><span>01</span><b>Name an executive sponsor and pilot owner.</b></article>
+            <article><span>02</span><b>Approve the audience, data, mailbox, and review controls.</b></article>
+            <article><span>03</span><b>Set success thresholds before the pilot begins.</b></article>
+          </div>
+        </div>
+        <div class="ai-conclusion-footer"><img src="/static/netcom-mark.svg" alt="NetCom Learning" width="28" height="28"><span>NetCom leadership briefing</span><b>Powered by Sellbird.ai</b></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Today: what needs a human -->
+<div id="today" class="section active">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Today</h1>
+      <p id="today-lede">What is waiting on you, and how the pipeline is moving.</p>
+    </div>
+  </div>
+
+  <div id="today-renamed"></div>
+
+  <div id="today-kpis"><div class="stats"><div class="stat ph"><span>&nbsp;</span><div class="stat-main"><b class="v">&nbsp;</b></div><span>&nbsp;</span></div><div class="stat ph"><span>&nbsp;</span><div class="stat-main"><b class="v">&nbsp;</b></div><span>&nbsp;</span></div><div class="stat ph"><span>&nbsp;</span><div class="stat-main"><b class="v">&nbsp;</b></div><span>&nbsp;</span></div><div class="stat ph"><span>&nbsp;</span><div class="stat-main"><b class="v">&nbsp;</b></div><span>&nbsp;</span></div></div></div>
+
+  <div class="secs one today-secs" id="today-secs">
+    <section class="sec" id="today-setup-sec" hidden>
+      <h2>Finish setting up <span class="h-right" id="today-setup-count"></span></h2>
+      <div id="today-setup"></div>
+    </section>
+    <section class="sec lead" id="today-needs">
+      <h2>Needs you</h2>
+      <div id="today-queue"><div class="w"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div>
+    </section>
+    <section class="sec" id="today-log-sec">
+      <h2><span id="today-log-title">What your agent did</span> <a href="#log" onclick="goTab('log');return false">Show all</a></h2>
+      <div id="today-activity"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div>
+    </section>
+  </div>
+</div>
+
+<!-- One number over time: a chart, a range and the records behind it -->
+<div id="stat" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">People found</h1>
+      <p></p>
+    </div>
+  </div>
+  <div id="stat-body"></div>
+</div>
+
+<!-- Everything the agent did, and everything you decided -->
+<div id="log" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">What your agent did</h1>
+      <p>Every line comes from a record: what your agent did through NetCom, and what you decided.</p>
+    </div>
+  </div>
+  <section class="sec"><div id="log-body"><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section>
+</div>
+
+<!-- Calendar: what goes out, day by day -->
+<div id="calendar" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Calendar</h1>
+      <p>What goes out and when, and who agreed to meet.</p>
+    </div>
+  </div>
+  <div id="calendar-body"></div>
+</div>
+
+<!-- Numbers: what the work brought in -->
+<div id="numbers" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Numbers</h1>
+      <p>People found, emails sent and replies, week by week and by campaign.</p>
+    </div>
+  </div>
+  <div id="numbers-body"></div>
+</div>
+
+<!-- Texts: drafted, approved by you, checked, sent -->
+<div id="texts" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Texts</h1>
+      <p>Texts wait here for your approval, then go out through your own Twilio number. Only to people who said yes, never in quiet hours.</p>
+    </div>
+  </div>
+  <div id="texts-body"></div>
+</div>
+
+<!-- Everything NetCom does: every part of the suite and its state -->
+<div id="suite" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Everything NetCom does</h1>
+      <p>Every part of the suite, what it does and whether it is set up. Set any of it up here, or ask your agent.</p>
+    </div>
+  </div>
+  <div id="suite-body"></div>
+</div>
+
+<!-- Leads: people who came to you, what they sent, and the answer waiting -->
+<div id="leads" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Leads</h1>
+      <p>People who came to you: a form they filled in, or a lead you or your agent added. Each gets a first answer that waits for your approval.</p>
+    </div>
+  </div>
+  <div id="leads-body"></div>
+</div>
+
+<!-- Mentions: what people wrote about you, and what you do with each one -->
+<div id="mentions" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Mentions</h1>
+      <p>Where people wrote about you, a competitor, or the thing you sell. Make one a lead, copy a reply to post yourself, or skip it. NetCom never posts.</p>
+    </div>
+    <div class="page-actions"><button class="btn btn-secondary btn-sm" onclick="goTab('mentionsetup')">What is watched</button></div>
+  </div>
+  <div id="mentions-body"></div>
+</div>
+
+<!-- Brand mentions set up: the terms watched and where NetCom looks -->
+<div id="mentionsetup" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Brand mentions</h1>
+      <p>The names and questions NetCom searches for, and where it looks. It checks in a few times a day. It never posts and signs in to no social account.</p>
+    </div>
+    <div class="page-actions"><button class="btn btn-secondary btn-sm" onclick="checkMentions(this)"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Check now</button></div>
+  </div>
+  <div id="mentionsetup-body"></div>
+</div>
+
+<!-- Social: the playbooks your agent follows, and posts waiting for you -->
+<div id="social" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Social</h1>
+      <p>Playbooks your agent follows, and the posts it drafts. Every post waits for you. NetCom posts nothing itself and stores no social logins.</p>
+    </div>
+  </div>
+  <div id="social-body"></div>
+</div>
+
+<!-- Texting and consent: the rules, the yes records, the do-not-contact numbers -->
+<div id="texting" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Texting and consent</h1>
+      <p>Who said yes to texts and calls, who must never be contacted, and your own Twilio account. NetCom checks all of it in code before anything goes out.</p>
+    </div>
+  </div>
+  <div id="texting-body"></div>
+</div>
+
+<!-- Email records: SPF, DKIM, DMARC and MX on each sending domain -->
+<div id="records" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Email records</h1>
+      <p>Four DNS records decide whether mail from your domain is trusted. NetCom reads them and says what to change. It never changes them.</p>
+    </div>
+    <div class="page-actions"><button class="btn btn-secondary btn-sm" onclick="loadRecords(this)"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Check again</button></div>
+  </div>
+  <div id="records-body"></div>
+</div>
+
+<!-- Opt-outs and bounces: who is never emailed -->
+<div id="neveremail" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Opt-outs and bounces</h1>
+      <p>Everyone NetCom will never email again, and why. This is the record to show if anyone asks.</p>
+    </div>
+    <div class="page-actions"><button class="btn btn-secondary btn-sm" onclick="downloadCsv('/api/export/suppressions.csv', 'sellbird-never-email.csv', this)"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export</button></div>
+  </div>
+  <div id="neveremail-body"></div>
+</div>
+
+<!-- Limits and rules: what may go out, and what sends on its own -->
+<div id="limits" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Limits and rules</h1>
+      <p>The stop button, every limit on what goes out, and every rule that lets something send without you.</p>
+    </div>
+  </div>
+  <div id="limits-body"></div>
+</div>
+
+<!-- Your agent: access, what it may do, what it did -->
+<div id="agent" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Your agent</h1>
+      <p>Your coding agent works NetCom for you through its own key. Here is what it may do, everything it did, and the switch that cuts it off.</p>
+    </div>
+  </div>
+  <div id="agent-body"></div>
+</div>
+
+<!-- One person -->
+<div id="person" class="section">
+  <div id="person-body"></div>
+</div>
+
+<!-- Events: what other tools can listen to -->
+<div id="events" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Events and webhooks</h1>
+      <p>Every reply, new lead, booking and stage change can be sent, signed, to a tool you choose: Zapier, n8n, your CRM, your own code.</p>
+    </div>
+    <div class="page-actions"><button class="btn btn-secondary btn-sm" id="events-test" onclick="testEvents(this)">Send a test event</button></div>
+  </div>
+  <div id="events-body"></div>
+</div>
+
+<!-- Set up: everything built and connected -->
+<div id="setup" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Set up</h1>
+      <p>Everything NetCom works from and sends through. Change it here, or ask your coding agent.</p>
+    </div>
+  </div>
+  <div id="setup-body"></div>
+</div>
+
+<!-- Signals: the confirmation gate -->
+<!-- Your company: everything NetCom writes from (sellbird.offer) -->
+<div id="company" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Your company</h1>
+      <p>Everything NetCom writes from: what you sell, who you sell to, the offer every first email ends with, and who it's from. Edit any of it here, or talk it through with your coding agent.</p>
+    </div>
+  </div>
+  <div id="company-body" class="company-body"><p class="desc">Loading...</p></div>
+</div>
+
+<div id="signals" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Signals</h1>
+      <p>Your agent suggests signals from what you sell. You confirm which ones count.
+         Nothing is collected until you do.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="copyPrompt(SIGNALS_PROMPT)">Ask your agent to suggest signals</button>
+    </div>
+  </div>
+  <div id="signals-summary"></div>
+  <div id="signals-groups"></div>
+
+  <div class="subhead">Cohort builder</div>
+  <div class="card">
+    <p class="lede">A prospect list is a query, not a file. Pick the signals a
+      good prospect must have, and any that disqualify them, and see
+      how many companies match right now.</p>
+    <div id="cohort-builder"></div>
+    <div id="cohort-result"></div>
+  </div>
+</div>
+
+<!-- Discover: the only stage that spends money -->
+<div id="discover" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Find businesses</h1>
+      <p>Find businesses matching your ICP. Pick a source, see what it will cost,
+         then run it. Nothing is called until you press the button.</p>
+    </div>
+  </div>
+  <div id="discover-profile"></div>
+
+  <div class="subhead">Source</div>
+  <div class="card rec-card"><p class="rec-line"><b>Start free.</b> OpenStreetMap needs no account. When it runs thin, these are the ones we recommend:</p><div id="discover-recommended"></div></div>
+  <div id="discover-providers"></div>
+
+  <div class="subhead">Run</div>
+  <div class="card">
+    <div class="form-row" style="margin-bottom:4px">
+      <div class="form-group">
+        <label class="form-label" for="disc-preset">Look for</label>
+        <select class="form-input" id="disc-preset" title="Startup and hiring searches, run by web search (TinyFish, Serper or DataForSEO SERP). YC startups and Accelerator startups: companies whose own site says Y Combinator or another accelerator (Techstars, Antler, Entrepreneur First and others) backed them; turn on YC_BACKED or ACCELERATOR to tag them. Recently funded: companies announcing their own raise in the last 18 months; turn on FUNDING_ROUND to record the round, amount and date. Hiring for your roles: companies whose own careers pages list one of your hiring_signals roles (or ICP titles); turn on HIRING_ROLE and profiling reads the job board their site links to.">
+          <option value="">Your ICP's industries</option>
+          <option value="yc">YC startups</option>
+          <option value="accelerator">Accelerator startups</option>
+          <option value="funding">Recently funded</option>
+          <option value="hiring">Companies hiring for your roles</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:2">
+        <label class="form-label" for="disc-cities">Cities</label>
+        <input class="form-input" id="disc-cities" placeholder="From your ICP, or override: Denver, CO; Boulder, CO">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="disc-limit">Results per query</label>
+        <input class="form-input" id="disc-limit" type="number" value="100" min="1" max="1000">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="disc-depth">Search depth</label>
+        <input class="form-input" id="disc-depth" type="number" value="30" min="10" max="100" step="10">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="disc-cap">Spend cap ($)</label>
+        <input class="form-input" id="disc-cap" type="number" value="1.00" min="0" step="0.25">
+      </div>
+    </div>
+    <div id="discover-estimate"></div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="estimateDiscovery()">Estimate cost</button>
+      <button class="btn btn-primary" id="disc-run" onclick="runDiscovery()" disabled>
+        Estimate first</button>
+      <button class="btn btn-danger" id="disc-stop" onclick="stopDiscovery()" style="display:none">
+        Stop</button>
+    </div>
+  </div>
+  <div id="discover-result"></div>
+</div>
+
+<!-- Companies -->
+<div id="companies" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Companies</h1><p>Organizations NetCom has researched, best fit first. Open one to see its people.</p></div>
+    <div><button class="btn btn-secondary btn-sm" onclick="downloadCsv('/api/export/companies.csv', 'company-register.csv', this)"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export register</button></div></div>
+  <div id="companies-list"></div>
+</div>
+
+<!-- Contacts -->
+<div id="prospects" class="section">
+  <div class="section-head">
+    <div><h1 tabindex="-1">People</h1><p>Everyone NetCom has found, how sure it is of their address, and where each one stands.</p></div>
+    <div class="page-actions">
+      <a class="lookfor" id="people-signals" href="#signals" onclick="goTab('signals');return false"><span>Looking for</span><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+      <button class="btn btn-secondary btn-sm" onclick="downloadCsv('/api/export/prospects.csv', 'prospects.csv', this)"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export deliverable</button>
+      <button class="btn btn-ghost btn-sm" onclick="downloadCsv('/api/export/prospects.csv?all=true', 'prospects-all.csv', this)">Export all</button>
+    </div>
+  </div>
+  <div id="prospects-table"></div>
+</div>
+
+<!-- Campaigns -->
+<div id="campaigns" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Campaigns</h1><p>Email sequences NetCom has written, and how far each one has got.</p></div></div>
+  <div id="campaigns-list"></div>
+</div>
+
+<!-- Outbox: the decisions desk -->
+<div id="outbox" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Outbound</h1>
+      <p>Emails waiting for you. Read one, decide, move on.</p>
+    </div>
+    <div class="page-actions" id="outbox-actions"></div>
+  </div>
+  <div id="outbox-banner"></div>
+  <div id="outbox-desk"><section class="sec"><h2>Drafts</h2><div class="w"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></section></div>
+  <div id="outbox-list"></div>
+  <div id="outbox-log"></div>
+</div>
+
+<!-- Conversations -->
+<div id="conversations" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Replies</h1><p>Every reply to your outreach, and how NetCom handled it. Drafted answers wait for you in the Outbox.</p></div></div>
+  <div id="conversations-list"></div>
+</div>
+
+<!-- Inboxes -->
+<div id="inboxes" class="section">
+  <div class="section-head">
+    <div>
+      <h1 tabindex="-1">Inboxes</h1>
+      <p>The email addresses NetCom sends from. Each one sends a limited number of cold emails a day, so more inboxes means more emails out. Replies stay on the inbox that started the thread.</p>
+    </div>
+    <div class="page-actions" id="inboxes-actions"></div>
+  </div>
+  <div id="inboxes-list"></div>
+</div>
+
+<dialog id="inbox-dialog" class="modal" aria-labelledby="inbox-dialog-title"></dialog>
+
+<!-- Activity -->
+<div id="activity" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Activity</h1><p>A running log of every action NetCom's agents have taken.</p></div></div>
+  <div id="activity-list"></div>
+</div>
+
+<!-- Usage -->
+<div id="usage" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Model usage</h1><p>Model usage on your subscription (Claude or Codex): calls and tokens by provider, agent and task. Subscription plans aren't billed per token, so there are no dollar costs here.</p></div></div>
+  <div id="usage-quota" class="card" style="display:none"></div>
+  <div class="stats-grid" id="usage-stats"></div>
+  <div class="card" id="usage-daily" style="display:none"></div>
+  <div id="usage-tables"></div>
+</div>
+
+<!-- Settings -->
+<div id="settings" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Sending and keys</h1><p>Credentials are stored locally in <code>.env</code> and never sent anywhere except the services themselves.</p></div></div>
+
+  <div class="subhead">Sending</div>
+  <div id="sending-mode-card"></div>
+
+  <div class="subhead">Email provider <span class="hint">Active: <b id="active-provider">…</b>. Set <code>channels.email.provider</code> in <code>sellbird.yaml</code> to gmail, microsoft, smtp or instantly</span></div>
+  <div class="card">
+    <div class="settings-row">
+      <div>
+        <h3>Gmail / Google Workspace <span class="tag accent">Recommended</span> <span id="gmail-status" class="email-tag"></span></h3>
+        <p class="desc">Use a mailbox on a dedicated secondary domain. Create an OAuth client (type "Desktop app") in Google Cloud Console → Gmail API, paste the id and secret, save, then sign in under Set up, Inboxes (or run <code>sellbird gmail auth</code>).</p>
+      </div>
+      <div class="fields">
+        <div class="form-group"><label class="form-label" for="gmail-id">Client ID</label>
+          <input type="text" class="form-input" id="gmail-id" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off"></div>
+        <div class="form-group"><label class="form-label" for="gmail-secret">Client secret</label>
+          <div class="with-btn"><input type="password" class="form-input" id="gmail-secret" placeholder="Enter client secret" autocomplete="off">
+            <button class="btn btn-secondary" onclick="toggleVisibility('gmail-secret')">Show</button></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveGmail()">Save Gmail</button>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <h3>SMTP + IMAP mailbox</h3>
+        <p class="desc">Any real mailbox (AgentMail, Fastmail, a Workspace app password). IMAP defaults to the SMTP host and login if left blank.</p>
+      </div>
+      <div class="fields">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="smtp-host">SMTP host</label>
+            <input type="text" class="form-input" id="smtp-host" placeholder="smtp.example.com" autocomplete="off"></div>
+          <div class="form-group" style="max-width:120px"><label class="form-label" for="smtp-port">Port</label>
+            <input type="text" class="form-input" id="smtp-port" placeholder="587" autocomplete="off"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="smtp-user">Username</label>
+          <input type="text" class="form-input" id="smtp-user" placeholder="you@example.com" autocomplete="off"></div>
+        <div class="form-group"><label class="form-label" for="smtp-pass">Password</label>
+          <div class="with-btn"><input type="password" class="form-input" id="smtp-pass" placeholder="Enter password / app password" autocomplete="off">
+            <button class="btn btn-secondary" onclick="toggleVisibility('smtp-pass')">Show</button></div></div>
+        <details class="more-fields">
+          <summary>Reading replies from a different IMAP server or login</summary>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="imap-host">IMAP host</label>
+              <input type="text" class="form-input" id="imap-host" placeholder="Same as SMTP host" autocomplete="off"></div>
+            <div class="form-group" style="max-width:120px"><label class="form-label" for="imap-port">Port</label>
+              <input type="text" class="form-input" id="imap-port" placeholder="993" autocomplete="off"></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="imap-user">IMAP username</label>
+            <input type="text" class="form-input" id="imap-user" placeholder="Same as SMTP username" autocomplete="off"></div>
+          <div class="form-group"><label class="form-label" for="imap-pass">IMAP password</label>
+            <div class="with-btn"><input type="password" class="form-input" id="imap-pass" placeholder="Same as SMTP password" autocomplete="off" oninput="if (this.value) document.getElementById('imap-same-pass').checked = false">
+              <button class="btn btn-secondary" onclick="toggleVisibility('imap-pass')">Show</button></div></div>
+          <label class="check-line"><input type="checkbox" id="imap-same-pass"> Use the SMTP password for IMAP</label>
+        </details>
+        <button class="btn btn-primary btn-sm" onclick="saveSmtp()">Save SMTP</button>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <h3>Microsoft 365 / Outlook <span id="m365-status" class="email-tag"></span></h3>
+        <p class="desc">Microsoft turned off password sign-in for IMAP, so Outlook mailboxes connect with OAuth. In <a href="https://entra.microsoft.com" target="_blank" rel="noopener noreferrer">Entra</a> → App registrations, register an app for your organization only and add the redirect URI <code>http://localhost:8766</code> as "Public client/native". Paste both IDs here, save, then sign in under Set up, Inboxes (or run <code>sellbird microsoft auth</code>). No client secret is needed.</p>
+      </div>
+      <div class="fields">
+        <div class="form-group"><label class="form-label" for="m365-client">Application (client) ID</label>
+          <input type="text" class="form-input" id="m365-client" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off"></div>
+        <div class="form-group"><label class="form-label" for="m365-tenant">Directory (tenant) ID</label>
+          <input type="text" class="form-input" id="m365-tenant" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off"></div>
+        <button class="btn btn-primary btn-sm" onclick="saveMicrosoft()">Save Microsoft 365</button>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div>
+        <h3>Instantly <span class="tag">Legacy</span></h3>
+        <p class="desc">Get your API key from <a href="https://app.instantly.ai/app/settings/integrations" target="_blank" rel="noopener">Instantly Settings → Integrations</a> (Growth plan or higher for API).</p>
+      </div>
+      <div class="fields">
+        <div class="form-group"><label class="form-label" for="instantly-key">API key</label>
+          <div class="with-btn"><input type="password" class="form-input" id="instantly-key" placeholder="Enter your Instantly API key" autocomplete="off">
+            <button class="btn btn-secondary" onclick="toggleVisibility('instantly-key')">Show</button>
+            <button class="btn btn-secondary" onclick="testInstantly()">Test</button></div>
+          <div id="instantly-test-result"></div></div>
+        <button class="btn btn-primary btn-sm" onclick="saveInstantly()">Save Instantly</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead">Email verification <span class="hint">Strongly recommended</span></div>
+  <div class="card">
+    <div class="settings-row">
+      <div>
+        <h3>Verifiers</h3>
+        <p class="desc">Add at least one so found emails get verified. Without any, addresses stay <span class="email-tag guess" style="margin:0">guess</span> and are never sent.</p>
+        <div id="verify-recommended" class="rec"></div>
+      </div>
+      <div class="fields">
+        <div class="form-group"><label class="form-label" for="reoon-key">Reoon API key <span id="reoon-status" class="email-tag"></span></label>
+          <div class="with-btn"><input type="password" class="form-input" id="reoon-key" placeholder="600 free/mo, reoon.com/email-verifier" autocomplete="off">
+            <button class="btn btn-secondary" onclick="toggleVisibility('reoon-key')">Show</button></div></div>
+        <div class="form-group"><label class="form-label" for="zerobounce-key">ZeroBounce API key <span id="zerobounce-status" class="email-tag"></span></label>
+          <input type="password" class="form-input" id="zerobounce-key" placeholder="100 free/mo, best for M365/Workspace catch-alls" autocomplete="off"></div>
+        <div class="form-group"><label class="form-label" for="hunter-key">Hunter API key <span id="hunter-status" class="email-tag"></span></label>
+          <input type="password" class="form-input" id="hunter-key" placeholder="50 free/mo + email-pattern lookup" autocomplete="off"></div>
+        <button class="btn btn-primary btn-sm" onclick="saveVerifiers()">Save verification keys</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead">Optional</div>
+  <div class="card">
+    <div class="settings-row">
+      <div>
+        <h3>LinkedIn</h3>
+        <p class="desc">For automated LinkedIn prospecting. NetCom logs in and searches like a human.</p>
+      </div>
+      <div class="fields">
+        <div class="form-group">
+          <label class="form-label" for="linkedin-email">Email or username</label>
+          <input type="text" class="form-input" id="linkedin-email" placeholder="your@email.com" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="linkedin-password">Password</label>
+          <input type="password" class="form-input" id="linkedin-password" placeholder="Enter password" autocomplete="new-password">
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="saveLinkedIn()">Save LinkedIn</button>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <h3>Cloudflare</h3>
+        <p class="desc">Deep website crawling with JavaScript rendering during product training. About $5 a month.</p>
+      </div>
+      <div class="fields">
+        <div class="form-group">
+          <label class="form-label" for="cf-account-id">Account ID</label>
+          <input type="text" class="form-input" id="cf-account-id" placeholder="Your Cloudflare Account ID" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cf-api-token">API token</label>
+          <input type="password" class="form-input" id="cf-api-token" placeholder="Your Cloudflare API Token" autocomplete="off">
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="saveCloudflare()">Save Cloudflare</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Controls -->
+<div id="controls" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Engine</h1><p>Start and stop NetCom's heartbeat loop, and watch what it is doing.</p></div></div>
+  <div class="control-panel">
+    <div class="card">
+      <h2>Agent</h2>
+      <div class="status-big" id="control-status">
+        <div class="dot stopped" id="control-dot"></div>
+        <span class="label stopped" id="control-label">Stopped</span>
+      </div>
+      <div class="status-meta" id="control-meta"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-start" onclick="startNetCom()">Start NetCom</button>
+        <button class="btn btn-danger" id="btn-stop" onclick="stopNetCom()" style="display:none">Stop NetCom</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Recent logs <button class="btn btn-ghost btn-sm" onclick="loadLogs()" style="margin-left:auto"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></h2>
+      <div class="log-viewer" id="log-viewer">No logs yet. Start NetCom to see activity.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Help -->
+<div id="help" class="section">
+  <div class="section-head"><div><h1 tabindex="-1">Help</h1><p>What NetCom is, how it works, and how to fix the usual problems.</p></div></div>
+
+  <div class="help-section">
+    <h2>What is NetCom?</h2>
+    <p>NetCom is an open-source outreach platform. Once set up, NetCom runs on its own: finds people who match your ideal customer, writes personalized cold emails, sends them through your email platform, reads every reply, handles objections, and works toward booking a meeting. You review everything through this dashboard.</p>
+    <p>NetCom runs on your Claude Max subscription (or, if you opt in, your ChatGPT plan through Codex), so there are no extra AI costs. Everything stays on your machine in one folder.</p>
+  </div>
+
+  <div class="help-section">
+    <h2>News and updates</h2>
+    <p>Learn more about NetCom Learning and its training and technology programs at <a href="https://www.netcomlearning.com/" target="_blank" rel="noopener">netcomlearning.com</a>.</p>
+  </div>
+
+  <div class="help-section">
+    <h2>Getting started</h2>
+    <p>There are three things to do:</p>
+    <pre>1. Open Set up, then Sending and keys, and connect an email provider (Gmail recommended)
+2. Train NetCom on your product (through Claude or the command line)
+3. Open Set up, then Engine, and click Start</pre>
+    <p>Today shows exactly what's done and what still needs to happen.</p>
+  </div>
+
+  <div class="help-section">
+    <h2>Where everything lives</h2>
+    <p>Everything NetCom needs is inside this one project folder. Nothing is stored elsewhere.</p>
+    <div class="table-card">
+    <table class="file-table">
+      <tr><td>.env</td><td>Your API keys and credentials (never shared or committed)</td></tr>
+      <tr><td>sellbird.yaml</td><td>Your product info, target customers, and behavior settings</td></tr>
+      <tr><td>skills/</td><td>Sales knowledge files. Edit these to change how NetCom writes and sells.</td></tr>
+      <tr><td>skills/product_knowledge.md</td><td>Everything NetCom knows about your product (auto-generated from training)</td></tr>
+      <tr><td>prompts/</td><td>Prompt templates for each agent. Advanced customization.</td></tr>
+      <tr><td>data/sellbird.db</td><td>Database with all prospects, campaigns, and conversations</td></tr>
+      <tr><td>data/sellbird.log</td><td>Log file showing what NetCom is doing</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="help-section">
+    <h2>Getting your API keys</h2>
+
+    <details>
+      <summary>Instantly API key (legacy)</summary>
+      <div class="faq-body">
+        <p>Instantly is the legacy sending option; Gmail or SMTP is recommended.</p>
+        <p>1. Sign up at <a href="https://instantly.ai" target="_blank" rel="noopener">instantly.ai</a> (you need the Growth plan for API access)</p>
+        <p>2. Go to Settings &gt; Integrations</p>
+        <p>3. Copy your API key</p>
+        <p>4. Paste it under Set up, Sending and keys</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>LinkedIn credentials (optional)</summary>
+      <div class="faq-body">
+        <p>If you want NetCom to find prospects on LinkedIn, enter your LinkedIn email and password. NetCom uses a real browser to search LinkedIn like a human would, with random delays and rate limits to avoid detection.</p>
+        <p>If you skip this, NetCom will find prospects through Google searches and company website scraping instead.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Cloudflare Browser Rendering (optional)</summary>
+      <div class="faq-body">
+        <p>This is only used during product training (when NetCom crawls your website to learn about your product). It handles JavaScript-heavy websites that a basic crawler can't read.</p>
+        <p>1. Sign up at <a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare</a> (paid Workers plan, ~$5/month)</p>
+        <p>2. Go to Workers &amp; Pages &gt; Browser Rendering</p>
+        <p>3. Create an API token with Browser Rendering Edit permissions</p>
+        <p>4. Enter your Account ID and API Token under Set up, Sending and keys</p>
+        <p>Without this, NetCom uses a built-in crawler that works fine for most websites but can't render JavaScript.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="help-section">
+    <h2>Common issues</h2>
+
+    <details>
+      <summary>"command not found: sellbird"</summary>
+      <div class="faq-body">You need to activate the virtual environment first: <code>source .venv/bin/activate</code></div>
+    </details>
+
+    <details>
+      <summary>Instantly API returns 401</summary>
+      <div class="faq-body">Your API key is wrong, or you need the Growth plan (the free plan doesn't include API access). Double-check the key in Settings &gt; Integrations in your Instantly dashboard.</div>
+    </details>
+
+    <details>
+      <summary>Claude headless mode fails</summary>
+      <div class="faq-body">Make sure you've run <code>claude login</code> in your terminal and have an active Claude Max subscription. NetCom uses your existing subscription, not a separate API key.</div>
+    </details>
+
+    <details>
+      <summary>Codex calls fail</summary>
+      <div class="faq-body">With <code>brain.provider: codex</code>, set <code>brain.model</code> to an available model ID, including Luna, Sol, or Terra (for example <code>gpt-6.1-sol</code>), or leave it blank to select a listed model. NetCom runs these models without tools; <code>gpt-5.5</code> also remains supported when present in your account's catalog. Run <code>codex login</code> and choose "Sign in with ChatGPT" (API-key logins are refused). NetCom never renews your Codex login: if the log says it has expired or is due for renewal, use Codex once or run <code>codex login</code>. NetCom needs Codex CLI 0.159.3 on macOS or Linux (Codex isn't supported on Windows; use Claude there) and refuses other versions. While Codex can't be used, NetCom pauses (Today shows "Codex is paused" and why), leaves replies and queued emails untouched, and resumes once it's fixed; <code>sellbird status --check</code> checks on demand. If the log says isolation could not be verified, a Codex config layer is forcing a tool, hook, MCP server or custom endpoint back on. NetCom refuses to send prompts until it is removed. NetCom never falls back to Claude on its own.</div>
+    </details>
+
+    <details>
+      <summary>NetCom isn't finding prospects</summary>
+      <div class="faq-body">Check that your ICP (ideal customer profile) in sellbird.yaml has realistic titles, industries, and geography. If LinkedIn is set up, check that the credentials are correct. Check Set up, Activity to see what NetCom has been trying to do.</div>
+    </details>
+  </div>
+</div>
+
+</div>
+</main>
+
+</div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
